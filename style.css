@@ -145,6 +145,7 @@ img {
   font-weight: 700;
   color: var(--ink-soft);
   margin-right: 4px;
+  white-space: nowrap;
 }
 
 /* 已選條件（標籤 chip） */
