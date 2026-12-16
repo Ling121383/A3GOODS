@@ -1,6 +1,6 @@
 /* ==========================================================
    A3! 周邊圖鑑
-   配色取自四季組（春夏秋冬）：粉、黃、橘、藍
+   配色取自四季組（春夏秋冬）：粉、藍、橘、紫
    ========================================================== */
 
 :root {
@@ -11,9 +11,9 @@
   --line: #dedcec;
 
   --spring: #f08fb0;
-  --summer: #f5c542;
+  --summer: #3aa6d8;
   --autumn: #ee8a3c;
-  --winter: #2b78c4;
+  --winter: #7a5cb0;
 
   --accent: var(--winter);
   --radius: 12px;
@@ -47,7 +47,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--winter);
+  outline: 3px solid var(--summer);
   outline-offset: 2px;
 }
 
@@ -233,14 +233,14 @@ img {
   white-space: nowrap;
   padding: 5px 14px;
   font-size: 0.85rem;
-  background: color-mix(in srgb, var(--winter) 10%, white);
-  border-color: color-mix(in srgb, var(--winter) 40%, white);
+  background: color-mix(in srgb, var(--summer) 10%, white);
+  border-color: color-mix(in srgb, var(--summer) 40%, white);
 }
 
 #typeButtons .submenu button:hover {
   color: #fff;
-  background: var(--winter);
-  border-color: var(--winter);
+  background: var(--summer);
+  border-color: var(--summer);
 }
 
 /* 目前選取（需搭配 script.js 的小改動，見說明） */
