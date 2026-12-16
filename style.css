@@ -1,162 +1,556 @@
-/* 商品區 */
-#item-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  justify-content: center;
+/* ==========================================================
+   A3! 周邊圖鑑
+   配色取自四季組（春夏秋冬）：粉、藍、橘、紫
+   ========================================================== */
+
+:root {
+  --ink: #23213a;
+  --ink-soft: #5d5b78;
+  --paper: #f4f3fa;
+  --card: #ffffff;
+  --line: #dedcec;
+
+  --spring: #f08fb0;
+  --summer: #3aa6d8;
+  --autumn: #ee8a3c;
+  --winter: #7a5cb0;
+
+  --accent: var(--winter);
+  --radius: 12px;
+  --shadow: 0 6px 24px rgba(35, 33, 58, 0.12);
+
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Serif TC", "PMingLiU", serif;
 }
 
-.card {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 15px;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--summer);
+  outline-offset: 2px;
+}
+
+/* ---------- 頁首 ---------- */
+
+.site-header {
+  position: relative;
+  padding: 44px 20px 28px;
   text-align: center;
-  cursor: pointer;
-  transition: 0.2s;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
 }
 
-.card img {
-  width: 100%;
-  border-radius: 15px;
+/* 四季色帶：春 / 夏 / 秋 / 冬 */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--spring) 0 25%,
+    var(--summer) 25% 50%,
+    var(--autumn) 50% 75%,
+    var(--winter) 75% 100%
+  );
 }
 
-.card:hover {
-  transform: scale(1.05);
+.site-header h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
 }
 
-/* 前言按鈕大小 */
 .intro-btn {
-  font-size: 18px;
-  padding: 8px 20px;
-  border-radius: 20px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 8px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
   cursor: pointer;
+  transition: background 0.2s, color 0.2s;
 }
 
-/* ===== 種類按鈕 ===== */
+.intro-btn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- 主體 ---------- */
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+/* ---------- 篩選面板 ---------- */
+
+.filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 20px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* 沒有內容時不佔空間 */
+#activeFilters:empty,
+#filterButtons:empty {
+  display: none;
+}
+
+#activeFilters,
+#filterButtons,
 #typeButtons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
   gap: 8px;
 }
 
-.type-group {
-  position: relative;
-  display: inline-block;
+.filter-title,
+.field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-right: 4px;
 }
 
-/* 子分類 */
-.submenu {
-  display: none;
-  position: absolute;
-  top: 40px;
-  left: 0;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 15px;
-  padding: 6px;
-  z-index: 5000;
-  white-space: nowrap;
-  flex-wrap: nowrap;
+/* 已選條件（標籤 chip） */
+#activeFilters > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, white);
+  border-radius: 999px;
 }
 
-.submenu button {
-  background-color: #e0f0ff;
-  border: 1px solid #90c8ff;
-  margin: 3px;
-  border-radius: 15px;
+#activeFilters button {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
   cursor: pointer;
 }
 
-.submenu button:hover {
-  background-color: #90c8ff;
-  color: white;
+/* 種類 / 篩選按鈕 */
+#typeButtons button,
+#filterButtons button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 
-/* ===== Modal ===== */
-#detailOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.6);
+#typeButtons button:hover,
+#filterButtons button:hover {
+  border-color: var(--accent);
+}
+
+#typeButtons button.active,
+#typeButtons button.selected,
+#typeButtons button[aria-pressed="true"],
+#filterButtons button.active,
+#filterButtons button.selected,
+#filterButtons button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 種類群組與子選單 */
+.type-group {
+  position: relative;
+}
+
+.submenu {
   display: none;
-  z-index: 9999;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  min-width: 120px;
+  max-width: min(90vw, 360px);
+  padding: 6px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* JS 以 display:block 開啟，這裡用 :is 讓內部按鈕垂直排列 */
+.submenu[style*="block"] {
+  display: flex !important;
+}
+
+#typeButtons .submenu button {
+  white-space: nowrap;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  background: color-mix(in srgb, var(--summer) 10%, white);
+  border-color: color-mix(in srgb, var(--summer) 40%, white);
+}
+
+#typeButtons .submenu button:hover {
+  color: #fff;
+  background: var(--summer);
+  border-color: var(--summer);
+}
+
+/* 目前選取（需搭配 script.js 的小改動，見說明） */
+#typeButtons button.is-active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#typeButtons .submenu button.is-active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, white);
+  font-weight: 700;
+}
+
+/* 下拉選單 + 搜尋欄 */
+.filter-row--inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field--grow {
+  flex: 1 1 240px;
+}
+
+select,
+input[type="text"] {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d5b78' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+input[type="text"] {
+  width: 100%;
+}
+
+select:hover,
+input[type="text"]:hover {
+  border-color: #bdb9d6;
+}
+
+select:focus,
+input[type="text"]:focus {
+  background-color: #fff;
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* ---------- 商品列表 ---------- */
+
+#item-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+#item-list > * {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  padding: 10px 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.15s, box-shadow 0.15s;
+}
+
+#item-list > *:hover {
+  transform: scale(1.04);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+/* 「沒有符合條件」「載入失敗」等訊息不是卡片 */
+#item-list > p {
+  padding: 40px 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+}
+
+#item-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 8px;
+}
+
+#item-list h2,
+#item-list h3,
+#item-list h4,
+#item-list .name,
+#item-list .title {
+  margin: 4px 2px 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#item-list .card p {
+  margin: 6px 2px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- 詳細頁（Modal） ---------- */
+
+#detailOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(35, 33, 58, 0.55);
+  backdrop-filter: blur(3px);
 }
 
 #detail {
+  display: none;
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  z-index: 10000;
-  display: none;
-  text-align: left;
+  z-index: 100;
+  width: min(720px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 28px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(35, 33, 58, 0.35);
 }
 
 #detail img {
-  width: 300px;
+  display: block;
+  margin: 0 auto 16px;
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+#detail h1,
+#detail h2,
+#detail h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#detail p {
+  margin: 6px 0;
 }
 
 .close-btn {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  cursor: pointer;
-}
-
-/* ===== Lightbox ===== */
-#lightboxOverlay {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.8);
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px -8px 0 8px;
+  font-size: 0.9rem;
+  background: var(--paper);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.close-btn:hover {
+  background: var(--line);
+}
+
+#detail a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 20px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+#detail a:hover {
+  background: var(--accent);
+}
+
+/* ---------- Lightbox ---------- */
+
+#lightboxOverlay {
   display: none;
-  justify-content: center;
-  align-items: center;
-  z-index: 11000;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 18, 34, 0.9);
+  cursor: zoom-out;
 }
 
-#lightboxOverlay img {
-  max-width: 90%;
-  max-height: 90vh;   /* ⭐ 限制高度，不會爆螢幕 */
-  object-fit: contain; /* ⭐ 保持比例，不會變形 */
+#lightboxImage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 94vw;
+  max-height: 92vh;
+  object-fit: contain;
 }
 
-/* ===== RWD ===== */
-/* ===== 手機版 (max-width: 600px) ===== */
+/* ---------- 手機版 ---------- */
+
 @media (max-width: 600px) {
-  /* 子分類按鈕改縱向排列 */
+  .site-header {
+    padding-top: 36px;
+  }
+
+  .container {
+    padding: 16px 14px 48px;
+  }
+
+  .filter-panel {
+    padding: 16px;
+  }
+
+  .field {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  select {
+    flex: 1;
+  }
+
+  /* 手機仍一排三個 */
+  #item-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  #item-list > * {
+    padding: 6px 6px 10px;
+  }
+
+  #item-list .card p {
+    font-size: 0.75rem;
+  }
+
+  /* 子分類改縱向排列 */
   .submenu {
-    flex-direction: column;   /* 子按鈕垂直 */
-    white-space: normal;      /* 文字正常換行 */
-    align-items: stretch;     /* 每個按鈕撐滿整行 */
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
 
-  .submenu button {
-    width: 100%;              /* 撐滿整行 */
-    text-align: left;         /* 文字靠左 */
-    margin: 3px 0;            /* 上下間距 */
+  #typeButtons .submenu button {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    border-radius: 8px;
   }
 
-  /* 商品列表保持一排三個 */
-  .card {
-    width: 30%;               /* 手機仍一排三個 */
+  #detail {
+    padding: 20px 16px;
   }
 }
 
+/* 平板一排四個 */
 @media (min-width: 601px) and (max-width: 1024px) {
-  .card { width: 22%; }
-  .submenu { flex-direction: row; }
+  #item-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
-@media (min-width: 1025px) {
-  .card { width: 15%; }
-  .submenu { flex-direction: row; }
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

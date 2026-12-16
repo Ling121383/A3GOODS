@@ -4,53 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A3!周邊圖鑑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <h1 style="text-align:center; font-size:40px;">A3!周邊圖鑑</h1>
-
-  <!-- 網站須知按鈕 -->
-  <div style="text-align:center; margin:10px 0;">
+  <header class="site-header">
+    <h1>A3!周邊圖鑑</h1>
     <button id="introBtn" class="intro-btn" onclick="showIntro()">網站須知</button>
-  </div>
+  </header>
 
-  <!-- ⭐ 已選 filter（電商 UI） -->
-  <div id="activeFilters"></div>
+  <main class="container">
 
-  <!-- ⭐ filter 按鈕區（電商 UI） -->
-  <div id="filterButtons"></div>
+    <!-- 篩選面板 -->
+    <section id="filters" class="filter-panel" aria-label="篩選與搜尋">
 
-  <!-- 篩選區 -->
-  <div id="filters" style="text-align:center; margin-bottom:20px;">
+      <!-- 已選 filter（電商 UI） -->
+      <div id="activeFilters"></div>
 
-    <!-- 種類按鈕 -->
-    <div id="typeButtons">
-      <span class="filter-title">種類：</span>
-    </div>
+      <!-- filter 按鈕區（電商 UI） -->
+      <div id="filterButtons"></div>
 
-    <!-- 系列 -->
-    <label for="seriesSelect">系列：</label>
-    <select id="seriesSelect" onchange="filterSeries(this.value)">
-      <option value="all">全部</option>
-    </select>
+      <!-- 種類按鈕 -->
+      <div class="filter-row">
+        <div id="typeButtons">
+          <span class="filter-title">種類</span>
+        </div>
+      </div>
 
-    <!-- ⭐ 電商搜尋欄（已修正） -->
-    <div style="margin-top:10px;">
-      <label for="tagSearch">關鍵字查詢：</label>
-      <input
-        type="text"
-        id="tagSearch"
-        placeholder="名稱 / 標籤"
-        oninput="searchTagKeyword(this.value)"
-      >
-    </div>
+      <div class="filter-row filter-row--inputs">
+        <!-- 系列 -->
+        <div class="field">
+          <label for="seriesSelect">系列</label>
+          <select id="seriesSelect" onchange="filterSeries(this.value)">
+            <option value="all">全部</option>
+          </select>
+        </div>
 
-  </div>
+        <!-- 關鍵字查詢 -->
+        <div class="field field--grow">
+          <label for="tagSearch">關鍵字</label>
+          <input
+            type="text"
+            id="tagSearch"
+            placeholder="輸入名稱或標籤"
+            oninput="searchTagKeyword(this.value)"
+          >
+        </div>
+      </div>
 
-  <!-- 商品列表 -->
-  <div id="item-list"></div>
+    </section>
+
+    <!-- 商品列表 -->
+    <div id="item-list"></div>
+
+  </main>
 
   <!-- Modal -->
   <div id="detailOverlay" onclick="closeDetail()"></div>
@@ -58,7 +69,7 @@
 
   <!-- Lightbox -->
   <div id="lightboxOverlay" onclick="closeLightbox()">
-    <img id="lightboxImage">
+    <img id="lightboxImage" alt="">
   </div>
 
   <script src="script.js"></script>
