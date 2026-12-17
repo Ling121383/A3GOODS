@@ -252,17 +252,11 @@ function displayItems() {
   const keyword = currentKeyword.toLowerCase();
 
   const filtered = allItems.filter(item => {
-    const types = (item.type || "")
-      .split(",")
-      .map(t => t.trim())
-      .filter(Boolean);
-
-    const filters = (item.filter || "")
-      .split(",")
-      .map(f => f.trim())
-      .filter(Boolean);
-
-    const subtype = item.subtype || "";
+    // 種類、子分類、系列都可以在同一格填多個（逗號、頓號或換行隔開）
+    const types = splitList(item.type);
+    const filters = splitList(item.filter);
+    const subtypes = splitList(item.subtype);
+    const seriesList = splitList(item.series);
     const characters = charList(item);
 
     const passFilters =
@@ -283,11 +277,11 @@ function displayItems() {
       currentCharacter === "all" || characters.includes(currentCharacter);
 
     return (
-      (currentSeries === "all" || item.series === currentSeries) &&
+      (currentSeries === "all" || seriesList.includes(currentSeries)) &&
       troupeMatch &&
       characterMatch &&
       (currentType === "all" || types.includes(currentType)) &&
-      (currentSubtype === "all" || subtype.includes(currentSubtype)) &&
+      (currentSubtype === "all" || subtypes.includes(currentSubtype)) &&
       passFilters &&
       keywordMatch
     );
@@ -348,7 +342,8 @@ function populateSeries() {
   const select = document.getElementById("seriesSelect");
   select.innerHTML = `<option value="all">全部</option>`;
 
-  const set = new Set(allItems.map(i => i.series).filter(Boolean));
+  // 同一格填多個系列時會先拆開，下拉選單只會出現單一系列，不會多出「A,B」這種組合
+  const set = new Set(allItems.flatMap(i => splitList(i.series)));
 
   set.forEach(s => {
     const op = document.createElement("option");
@@ -497,18 +492,22 @@ function generateTypeButtons() {
   };
 
   allItems.forEach(i => {
-    if (!i.type) return;
+    const types = splitList(i.type);
+    if (!types.length) return;
 
-    const types = (i.type || "")
-      .split(",")
-      .map(t => t.trim())
-      .filter(Boolean);
+    const subtypes = splitList(i.subtype);
 
-    const subtype = (i.subtype || "").trim();
-
+    // 每個種類都先建立（種類按鈕只會是單一種類，不會出現「A,B」）
     types.forEach(type => {
       if (!map[type]) map[type] = new Set();
-      if (subtype) map[type].add(subtype);
+    });
+
+    // 子分類掛到哪個種類底下：
+    // 該種類的固定名單有這個子分類就掛過去；都不在名單裡，就掛在第一個種類
+    subtypes.forEach(sub => {
+      let targets = types.filter(t => (orderMap[t] || []).includes(sub));
+      if (!targets.length) targets = [types[0]];
+      targets.forEach(t => map[t].add(sub));
     });
   });
 
@@ -621,9 +620,9 @@ function showDetail(item) {
     <span class="close-btn" onclick="closeDetail()" role="button" aria-label="關閉">✕</span>
     <h2>${esc(item.name)}</h2>
     ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}">` : ""}
-    <p>系列：${esc(item.series)}</p>
-    <p>種類：${esc(item.type)}</p>
-    <p>子分類：${esc(item.subtype)}</p>
+    <p>系列：${esc(splitList(item.series).join("、"))}</p>
+    <p>種類：${esc(splitList(item.type).join("、"))}</p>
+    <p>子分類：${esc(splitList(item.subtype).join("、"))}</p>
     <p>標籤：${esc(item.tags)}</p>
     <a href="${esc(item.link) || "#"}" target="_blank" rel="noopener">原網址</a>
   `;

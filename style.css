@@ -229,6 +229,12 @@ img {
   display: flex !important;
 }
 
+/* 沒有子分類的種類，不要跳出空白小方塊 */
+.submenu:empty,
+.submenu:empty[style*="block"] {
+  display: none !important;
+}
+
 #typeButtons .submenu button {
   white-space: nowrap;
   padding: 5px 14px;
